@@ -204,6 +204,7 @@ cython_debug/
 # Local computer-vision data and training artefacts
 datasets/
 runs/
+yolo11n.pt
 
 # Marimo
 marimo/_static/

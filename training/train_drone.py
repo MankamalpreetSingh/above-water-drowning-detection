@@ -20,6 +20,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--imgsz", type=int, default=640)
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--device", default=None, help="Use 0 for an NVIDIA GPU; omit for auto.")
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=0,
+        help="Keep 0 on Windows; multiprocessing workers can exit unexpectedly.",
+    )
+    parser.add_argument("--fraction", type=float, default=1.0, help="Dataset fraction for a smoke test.")
     return parser.parse_args()
 
 
@@ -54,6 +61,10 @@ def main() -> None:
         imgsz=args.imgsz,
         batch=args.batch,
         device=args.device,
+        workers=args.workers,
+        fraction=args.fraction,
+        # Avoid an OpenCV plotting-thread crash on the local Windows/Python build.
+        plots=False,
         project=str(ROOT / "runs"),
         name="drone_yolo11n",
         exist_ok=True,
