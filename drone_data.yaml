@@ -1,0 +1,10 @@
+# The Roboflow YOLOv11 export belongs in datasets/above_water.
+# Keep the train/valid/test folders exactly as exported.
+path: datasets/above_water
+train: train/images
+val: valid/images
+test: test/images
+
+names:
+  0: drowning
+  1: normal
